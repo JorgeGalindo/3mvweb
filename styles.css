@@ -43,7 +43,7 @@
 }
 
 :root {
-  --papel: #F6F6F3; --blanco: #FFFFFF; --rejilla: rgba(200, 213, 225, .5);
+  --papel: #F6F6F3; --blanco: #FFFFFF;
   --tinta: #161616; --tinta-2: #45484C; --tinta-3: #5E6368;
   --amarillo: #EFB43F; --rojo: #E05656; --rojo-hondo: #C23F3F; --azul: #3A77E6; --verde: #3CBF8C; --verde-hondo: #2A8662;
   --lavado-c: #CCDFF0; --linea: #B4CBE0; --kraft: #DDB488;
@@ -75,9 +75,10 @@ body {
   -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   background: var(--papel);
-  background-image: linear-gradient(90deg, var(--rejilla) 1px, transparent 1px), linear-gradient(var(--rejilla) 1px, transparent 1px);
-  background-size: var(--c) 100%, 100% var(--c);
-  background-position: 50% 0, 0 0;
+  /* las dos rayas en una sola imagen: por separado, Chrome pierde las verticales en las páginas muy largas */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0H999V1H1V999H0Z' fill='%23C8D5E1' fill-opacity='.5'/%3E%3C/svg%3E");
+  background-size: var(--c) var(--c);
+  background-position: 50% 0;
 }
 main { overflow-x: clip; }
 img { display: block; max-width: 100%; height: auto; }
@@ -508,7 +509,7 @@ html:not(.con-js) .cap01-mapa { display: block; } html:not(.con-js) .cap01-mapa 
 /* ───────────── tableta ───────────── */
 @media (max-width: 1151px) {
   :root { --ancho: 100%; --col: calc((100% - 2 * var(--sep)) / 3); --margen: 32px; --sep: 32px; --nav: 64px; }
-  body { background-position: 32px 0, 0 0; }
+  body { background-position: 32px 0; }
   .nav__list { gap: 0; } .nav__list a { padding: 0 .42em; }
   .chapter__cab, .ev-hero__inner { grid-template-columns: minmax(0, 1fr) 380px; }
   .chapter__escena, .ev-hero__dibujo { height: 243px; background-size: 380px 243px; }
@@ -565,7 +566,7 @@ html:not(.con-js) .cap01-mapa { display: block; } html:not(.con-js) .cap01-mapa 
 /* ───────────── móvil: ocho celdas de margen a margen ───────────── */
 @media (max-width: 640px) {
   :root { --margen: 20px; --aire: 52px; --t2: 1rem; --t3: 1.1875rem; }
-  body { background-size: calc((100% - 40px) / 8) 100%, 100% 44px; background-position: 20px 0, 0 0; }
+  body { background-size: calc((100% - 40px) / 8) 44px; background-position: 20px 0; }
   .nav__label { letter-spacing: -.02em; }
   .hero { padding-top: 34px; }
   .hero__inner { display: block; }
