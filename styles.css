@@ -105,12 +105,12 @@ button { font: inherit; color: inherit; }
 .hero .num--green, .ev-hero .num--green { background-image: var(--hl-celeste); }
 
 /* las etiquetas: caja negra, letra blanca */
-.chapter__head, .cine__tag, .corte__tag, .cap01-section-tag, .cap01-pair__tag, .cap01-mech__head, .cap01-step__tag, .cap03__sub, .chapter__minread-head, .book-close__head, .biblio__head, .ev-hero__kicker, .ev-tres__tag, .ev-caso__tag, .ev-ccaa-list__head, .biblio__group-head, .ev-cierre__head {
+.chapter__head, .cine__tag, .cap01-section-tag, .cap01-pair__tag, .cap01-mech__head, .cap01-step__tag, .cap03__sub, .chapter__minread-head, .book-close__head, .biblio__head, .ev-hero__kicker, .ev-tres__tag, .ev-caso__tag, .ev-ccaa-list__head, .biblio__group-head, .ev-cierre__head {
   display: table; padding: .3em .75em .38em;
   background: var(--tag-negra) 0 0 / 100% 100% no-repeat;
   color: var(--blanco); font-size: var(--t1); font-weight: 500; line-height: 1.45;
 }
-.cap01-step__tag, .corte__tag, .cine__tag, .cap01-pair__tag, .cap01-mech__head, .ev-tres__tag, .ev-ccaa-list__head { font-size: var(--t0); }
+.cap01-step__tag, .cine__tag, .cap01-pair__tag, .cap01-mech__head, .ev-tres__tag, .ev-ccaa-list__head { font-size: var(--t0); }
 
 /* botones: papel con marco de tinta */
 .btn, .book-close__link {
@@ -180,22 +180,9 @@ button { font: inherit; color: inherit; }
 .cine__marco { position: relative; }
 .cine__marco::before { content: ""; position: absolute; inset: 22% max(-60px, (100% - 100vw) / 2) -46px; border: 34px solid transparent; border-image: var(--lavado) 34 fill / 34px stretch; }
 .cine .video__play { width: 104px; height: 80px; background-size: 52px, 100% 100%; }
-.cine__pie { position: relative; display: grid; grid-template-columns: var(--col) minmax(0, 1fr); gap: 0 var(--sep); margin-top: 72px; }
-.cine__titulo { margin-top: 16px; font-size: var(--t3); line-height: 1.5; letter-spacing: -.01em; }
-.cine__caps { columns: 2; column-gap: var(--sep); font-size: var(--t1); }
-.cine__caps li { break-inside: avoid; background: var(--raya) 0 100% repeat-x; }
-.cine__caps a { display: grid; grid-template-columns: 4.6ch minmax(0, 1fr); gap: 0 10px; padding: 11px 0 16px; line-height: 1.5; text-decoration: none; }
-.cine__seg { color: var(--tinta-3); }
-.cine__caps a > span:last-child { justify-self: start; background: var(--hl-amarillo) 0 50% / 0 100% no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background-size .32s var(--suave); }
-.cine__caps a[aria-current] > span:last-child { background-size: 100% 100%; }
-@media (hover: hover) { .cine__caps a:hover > span:last-child { background-size: 100% 100%; } }
-
-/* los cortes: el vídeo en la columna del texto y su rótulo en el margen */
-.corte { display: grid; grid-template-columns: var(--col) minmax(0, 1fr); gap: 0 var(--sep); align-items: end; margin: 44px 0 56px; }
-.corte__pie { position: relative; padding-bottom: 2px; }
-.corte__titulo { display: block; margin-top: 14px; font-size: var(--t3); font-weight: 500; line-height: 1.45; letter-spacing: -.01em; }
-.corte .video__frame { isolation: isolate; }
-.corte .video__frame::before { content: ""; position: absolute; z-index: -1; inset: 26% -44px -34px -44px; border: 34px solid transparent; border-image: var(--lavado) 34 fill / 34px stretch; }
+.cine__pie { position: relative; display: grid; grid-template-columns: var(--col) minmax(0, 1fr); gap: 0 var(--sep); align-items: start; margin-top: 72px; }
+.cine__tag { justify-self: start; margin-top: .35em; }
+.cine__titulo { font-size: var(--t4); line-height: 1.4; letter-spacing: -.02em; }
 
 /* ───────────── capítulos ───────────── */
 .chapter { padding: calc(var(--aire) * 1.5) 0 0; }
@@ -214,7 +201,7 @@ button { font: inherit; color: inherit; }
 /* el texto va en la columna ancha; en el margen, las etiquetas */
 .chapter__body { display: grid; grid-template-columns: var(--col) minmax(0, 1fr); gap: 26px var(--sep); align-items: start; margin-top: 56px; }
 .chapter__body > * { grid-column: 2; }
-.chapter__body > .corte, .chapter__body > .cap01-procedure { grid-column: 1 / -1; }
+.chapter__body > .cap01-procedure { grid-column: 1 / -1; }
 .chapter__body > .cap01-section-tag { grid-column: 1; justify-self: start; }
 .chapter__body > .cap01-section-tag, .chapter__body > .cap01-section-tag + p { margin-top: 34px; }
 .chapter__minread { margin: 40px 0 0 calc(var(--col) + var(--sep)); padding: 4px 0 6px 28px; background: linear-gradient(var(--amarillo), var(--amarillo)) 0 0 / 8px 100% no-repeat; }
@@ -342,7 +329,7 @@ html:not(.con-js) .cap01-mapa { display: block; } html:not(.con-js) .cap01-mapa 
 
 /* ───────────── el simulador ───────────── */
 .cap03__sub { margin-top: 64px; font-size: var(--t2); }
-.cap03__sub + .chapter__minread, .cap03__sub + .corte { margin-top: -34px; }
+.cap03__sub + .chapter__minread { margin-top: -34px; }
 .cap03-sim { margin-top: 44px; }
 .cap03-sim__chart svg { display: block; width: 100%; overflow: visible; font: 500 15px/1 var(--letra); }
 .cap03-sim__chart .eje { font-size: 12.5px; font-weight: 400; fill: #5E7A96; }
@@ -490,12 +477,12 @@ html:not(.con-js) .cap01-mapa { display: block; } html:not(.con-js) .cap01-mapa 
 /* ───────────── movimiento: las cosas entran como en los vídeos. Sin JavaScript o con movimiento reducido, todo está puesto desde el principio ───────────── */
 .con-mov .entra :is(.chapter__title, .book-close__title) { background-size: 0 100%; transition: background-size .6s var(--suave) .18s; }
 .con-mov .entra.is-in :is(.chapter__title, .book-close__title) { background-size: 100% 100%; }
-.con-mov .entra :is(.chapter__head, .cine__tag, .corte__tag, .book-close__head) { transform: scale(.6) rotate(-4deg); transform-origin: 0 60%; opacity: 0; transition: transform .45s var(--salto), opacity .12s; }
-.con-mov .entra.is-in :is(.chapter__head, .cine__tag, .corte__tag, .book-close__head) { transform: none; opacity: 1; }
+.con-mov .entra :is(.chapter__head, .cine__tag, .book-close__head) { transform: scale(.6) rotate(-4deg); transform-origin: 0 60%; opacity: 0; transition: transform .45s var(--salto), opacity .12s; }
+.con-mov .entra.is-in :is(.chapter__head, .cine__tag, .book-close__head) { transform: none; opacity: 1; }
 .con-mov .entra:not(.is-in) .chapter__escena { background-image: none; }
 .con-mov .entra:not(.is-in) .dibujo { background-size: 336px 0; } .con-mov .entra .dibujo { transition: background-size .5s var(--salto); } .con-mov .entra article:nth-child(2) .dibujo { transition-delay: .12s; }
-.con-mov .corte .video__frame, .con-mov .book-close__cover, .con-mov .cap01-procedure__step, .con-mov .ev-tres__card { transition: transform .55s var(--salto), opacity .2s; }
-.con-mov .entra:not(.is-in) :is(.video__frame, .book-close__cover, .cap01-procedure__step, .ev-tres__card) { transform: translateY(40px); opacity: 0; }
+.con-mov .book-close__cover, .con-mov .cap01-procedure__step, .con-mov .ev-tres__card { transition: transform .55s var(--salto), opacity .2s; }
+.con-mov .entra:not(.is-in) :is(.book-close__cover, .cap01-procedure__step, .ev-tres__card) { transform: translateY(40px); opacity: 0; }
 .con-mov .entra :is(.cap01-procedure__step, .ev-tres__card):nth-child(2) { transition-delay: .08s; } .con-mov .entra :is(.cap01-procedure__step, .ev-tres__card):nth-child(3) { transition-delay: .16s; } .con-mov .entra .cap01-procedure__step:nth-child(4) { transition-delay: .24s; }
 /* los gráficos se dibujan al llegar a ellos */
 .con-mov .ratio__casas i { transition: transform .4s var(--salto), opacity .1s; transition-delay: calc(var(--j) * .16s + var(--i) * 34ms); transform-origin: 50% 100%; }
@@ -534,13 +521,12 @@ html:not(.con-js) .cap01-mapa { display: block; } html:not(.con-js) .cap01-mapa 
   .nav__lang { position: absolute; right: var(--margen); top: 6px; margin: 0; min-height: 44px; }
   .hero { padding-top: 40px; }
   .hero__inner { grid-template-columns: minmax(0, 1fr) 200px; }
-  .cine__pie, .corte, .chapter__body, .chart, .book-close__inner, .cap01-mapa, .cap01-edif, .cap01-tiempo, .cap01-coste, .ev-caso { grid-template-columns: minmax(0, 1fr); }
-  .cine__pie { gap: 26px; margin-top: 60px; }
+  .cine__pie, .chapter__body, .chart, .book-close__inner, .cap01-mapa, .cap01-edif, .cap01-tiempo, .cap01-coste, .ev-caso { grid-template-columns: minmax(0, 1fr); }
+  .cine__pie { gap: 14px; margin-top: 60px; }
   .chapter__body { gap: 22px; margin-top: 40px; } .chapter__body > *, .chapter__body > .cap01-section-tag { grid-column: 1; }
   .chapter__body > .cap01-section-tag + p { margin-top: 0; }
-  .corte { margin: 34px 0 48px; } .corte__pie { grid-row: 1; margin-bottom: 18px; } .corte__titulo { margin-top: 10px; }
   .chapter__minread, .cap04-paper, .biblio__intro, .ev-fixes, .ev-tres--two, .ev-timeline-fig__caption { margin-left: 0; }
-  .cap03__sub + .chapter__minread, .cap03__sub + .corte { margin-top: 20px; }
+  .cap03__sub + .chapter__minread { margin-top: 20px; }
   .chart { grid-template-rows: none; } .chart > *, .chart__plot { grid-area: auto; } .chart__plot { margin-top: 28px; }
   .book-close__cover { width: 260px; margin-bottom: 34px; }
   .ev-caso > *, .ev-caso__titulo, .ev-caso__tag, .ev-caso__lede { grid-area: auto; } .ev-caso__lede { margin-top: 16px; }
@@ -578,8 +564,7 @@ html:not(.con-js) .cap01-mapa { display: block; } html:not(.con-js) .cap01-mapa 
   .calle__tramo--hogares { margin-top: 8px; } .calle__tramo--hogares b { background-image: var(--tag-azul); } .calle__fuente { display: block; margin-top: 12px; }
   .cine { padding-top: 46px; } .cine__marco { margin-inline: -10px; } .cine__marco::before { inset: 30% -10px -36px; }
   .cine .video__play, .video__play { width: 66px; height: 50px; background-size: 33px, 100% 100%; }
-  .cine__pie { margin-top: 50px; } .cine__caps { columns: 1; }
-  .corte .video__frame { margin-inline: -10px; } .corte .video__frame::before { inset: 34% -10px -24px; }
+  .cine__pie { margin-top: 50px; }
   .chapter { padding-top: calc(var(--aire) * 1.7); }
   .chapter__cab, .ev-hero__inner { display: block; background-position: 0 calc(100% - 12px); } .chapter__rotulo { padding-bottom: 20px; }
   .chapter__escena, .ev-hero__dibujo { display: block; height: calc((100vw - 40px) * .6389); max-height: 276px; background-size: contain; }

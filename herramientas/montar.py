@@ -1,7 +1,7 @@
 """Monta la web del libro con la estética de los vídeos.
 
 Parte del HTML de antes (la versión de git que diga BASE), conserva los textos tal cual y cambia lo de alrededor:
-cabeceras de capítulo, vídeos incrustados, escenarios por capas, gráficos y pestañas.
+el vídeo al principio, cabeceras de capítulo, escenarios por capas, gráficos y pestañas.
 
     python3 herramientas/montar.py            escribe index.html, en/, cat/ y evaluacionambiental/
 
@@ -12,42 +12,28 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 BASE = '6b3f3e4'
-V = '20261227a'
+V = '20261227b'
 GRAF = json.loads((RAIZ / 'herramientas/graficos.json').read_text())
 
-VIVIENDA, BAJAR, GENERACIONAL = '3EFo6QWpW3s', 'Zut7uP7TAdM', 'PrlxasjtlrQ'
+VIDEO = '3EFo6QWpW3s'
 
 T = {
  'es': dict(
-    video='vídeo', ver='Ver el vídeo', dur=':',
+    video='vídeo', ver='Ver el vídeo',
     calle=('465.000 viviendas terminadas', '1,2 millones de hogares nuevos, 2021–2025', '1 casa = 100.000. Galindo y Raya, EsadeEcPol, abril de 2026.'),
     cine='Por qué congelar el alquiler no arregla la vivienda, y qué sí podría arreglarlo (spoiler: construir)',
-    caps=['El triple que los sueldos', 'La receta de moda: congelarlo todo', 'La raíz: más hogares que casas', 'La fila que no avanza', 'Los que se cuelan',
-          'Qué pasa cuando congelas el alquiler', 'Por qué no se construye: el muro', 'Cómo abrirlo', 'Y mientras tanto, ¿qué hacemos con el alquiler?', 'Lo que nos toca pedir'],
-    muro='Por qué no se construye: el muro', raiz='La raíz: más hogares que casas', inquilinos='Una generación de inquilinos', abrirlo='Cómo abrir el muro',
-    congelar='Qué pasa cuando congelas el alquiler', alquiler='Lo que SÍ funcionaría para acabar con la escasez de vivienda en alquiler',
     foto='Fotograma del vídeo', mapa_carga='Mapa de España y de Madrid con los casos que se cuentan al lado', eje='años'),
  'en': dict(
-    video='video in Spanish', ver='Watch the video', dur=':',
+    video='video in Spanish', ver='Watch the video',
     calle=('465,000 homes completed', '1.2 million new households, 2021–2025', '1 house = 100,000. Galindo and Raya, EsadeEcPol, April 2026.'),
     cine='Why freezing rents won’t fix housing, and what could (spoiler: building)',
-    caps=['Three times as much as wages', 'The fashionable recipe: freeze everything', 'The root: more households than homes', 'The queue that doesn’t move', 'The ones who jump the queue',
-          'What happens when you freeze rents', 'Why nothing gets built: the wall', 'How to open it up', 'And in the meantime, what do we do about rents?', 'What we should be asking for'],
-    muro='Why nothing gets built: the wall', raiz='The root: more households than homes', inquilinos='A generation of tenants', abrirlo='How to open up the wall',
-    congelar='What happens when you freeze rents', alquiler='What WOULD work to end the shortage of homes to rent',
     foto='Still from the video', mapa_carga='Map of Spain and Madrid with the cases told alongside', eje='years'),
  'ca': dict(
-    video='vídeo en castellà', ver='Veure el vídeo', dur=':',
+    video='vídeo en castellà', ver='Veure el vídeo',
     calle=('465.000 habitatges acabats', '1,2 milions de llars noves, 2021–2025', '1 casa = 100.000. Galindo i Raya, EsadeEcPol, abril de 2026.'),
     cine='Per què congelar el lloguer no arregla l’habitatge, i què sí que ho podria arreglar (spoiler: construir)',
-    caps=['El triple que els sous', 'La recepta de moda: congelar-ho tot', 'L’arrel: més llars que cases', 'La cua que no avança', 'Els que es colen',
-          'Què passa quan congeles el lloguer', 'Per què no es construeix: el mur', 'Com obrir-lo', 'I mentrestant, què fem amb el lloguer?', 'El que ens toca demanar'],
-    muro='Per què no es construeix: el mur', raiz='L’arrel: més llars que cases', inquilinos='Una generació de llogaters', abrirlo='Com obrir el mur',
-    congelar='Què passa quan congeles el lloguer', alquiler='El que SÍ que funcionaria per acabar amb l’escassetat d’habitatge de lloguer',
     foto='Fotograma del vídeo', mapa_carga='Mapa d’Espanya i de Madrid amb els casos que s’expliquen al costat', eje='anys'),
 }
-CAPS = (0, 18, 45, 98, 151, 183, 245, 324, 381, 436)
-mmss = lambda s: f'{s // 60}:{s % 60:02d}'
 
 
 def cambia(t, viejo, nuevo, veces=1):
@@ -62,38 +48,16 @@ def cambia_re(t, patron, nuevo, veces=1):
     return t
 
 
-def marco(r, l, vid, foto, titulo, ini=0, fin=None, grande=False):
-    """el fotograma con su botón; al pulsarlo, videos.js pone el reproductor en su sitio"""
-    x = T[l]
-    url = f'https://www.youtube.com/watch?v={vid}' + (f'&amp;t={ini}s' if ini else '')
-    d = f' data-start="{ini}"' + (f' data-end="{fin}"' if fin else '')
-    tam = '(max-width: 1151px) 94vw, 1104px' if grande else '(max-width: 900px) 94vw, 720px'
-    return (f'<a class="video__frame" href="{url}" data-video="{vid}"{d} rel="noopener" aria-label="{x["ver"]}: {titulo}">'
-            f'<img class="video__thumb" src="{r}assets/videos/{foto}.webp" srcset="{r}assets/videos/{foto}-800.webp 800w, {r}assets/videos/{foto}.webp 1600w" sizes="{tam}" width="1600" height="900" alt="{x["foto"]}" loading="lazy" />'
-            f'<span class="video__play" aria-hidden="true"></span></a>')
-
-
-def corte(r, l, clave, vid, ini, fin, dur=None, sangria='          '):
-    x = T[l]
-    return (f'<figure class="corte entra" data-corte="{clave}">\n{sangria}  <figcaption class="corte__pie"><span class="corte__tag">{x["video"]} · {mmss(dur or fin - ini)}</span> <span class="corte__titulo">{x[clave]}</span></figcaption>\n'
-            f'{sangria}  {marco(r, l, vid, clave, x[clave], ini, fin)}\n{sangria}</figure>')
-
-
 def cine(r, l):
+    """el vídeo entero, después de la portada: un fotograma con su botón; al pulsarlo, videos.js pone el reproductor en su sitio"""
     x = T[l]
-    li = '\n'.join(f'            <li><a href="https://www.youtube.com/watch?v={VIVIENDA}&amp;t={s}s" data-start="{s}" rel="noopener"><span class="cine__seg">{mmss(s)}</span> <span>{c}</span></a></li>' for s, c in zip(CAPS, x['caps']))
     return f'''
     <section id="video" class="cine entra" aria-label="{x["video"]}">
       <div class="container">
-        <div class="cine__marco">{marco(r, l, VIVIENDA, 'vivienda', x['cine'], grande=True)}</div>
+        <div class="cine__marco"><a class="video__frame" href="https://www.youtube.com/watch?v={VIDEO}" data-video="{VIDEO}" rel="noopener" aria-label="{x["ver"]}: {x["cine"]}"><img class="video__thumb" src="{r}assets/videos/vivienda.webp" srcset="{r}assets/videos/vivienda-800.webp 800w, {r}assets/videos/vivienda.webp 1600w" sizes="(max-width: 1151px) 94vw, 1104px" width="1600" height="900" alt="{x["foto"]}" loading="lazy" /><span class="video__play" aria-hidden="true"></span></a></div>
         <div class="cine__pie">
-          <div class="cine__rotulo">
-            <p class="cine__tag">{x["video"]} · 7:35</p>
-            <h2 class="cine__titulo">{x["cine"]}</h2>
-          </div>
-          <ol class="cine__caps">
-{li}
-          </ol>
+          <p class="cine__tag">{x["video"]} · 7:35</p>
+          <h2 class="cine__titulo">{x["cine"]}</h2>
         </div>
       </div>
     </section>
@@ -155,9 +119,7 @@ def monta(l, ruta, r):
     t = t.replace('class="chapter chapter--red reveal is-in"', 'class="chapter chapter--red"').replace(' reveal"', '"')
     t = limpia_barras(t)
 
-    # ── capítulo 1: el vídeo contesta a la pregunta del primer párrafo
-    i = t.index('id="porque-no"'); j = t.index('</p>', t.index('<div class="chapter__body">', i)) + 4
-    t = t[:j] + '\n          ' + corte(r, l, 'muro', VIVIENDA, 245, 324) + t[j:]
+    # ── capítulo 1
     t = cambia_re(t, r'(<article class="cap01-(?:pair|mech)__card">)', r'\1<span class="dibujo" aria-hidden="true"></span>', 4)
     t = cambia_re(t, r'<div class="cap01-(pair|mech|procedure[^"]*)">', r'<div class="cap01-\1 entra">', 4)
     t = cambia_re(t, r'(<div class="cap01-mapa__map" id="cap01-map" aria-label=")[^"]*"', lambda m: m.group(1) + x['mapa_carga'] + '" role="region"')
@@ -187,10 +149,6 @@ def monta(l, ruta, r):
     for k in ('ratio', 'tenencia', 'emancipacion'): t = cambia(t, f'<div class="chart__plot" data-plot="{k}"></div>', f'<div class="chart__plot" data-grafico="{k}">{GRAF[k][l]}</div><!-- /{k} -->')
     t = cambia_re(t, r'<span class="chart__legend-swatch" style="background: var\(--green\)"></span>', '<span class="chart__legend-swatch chart__legend-swatch--antes"></span>')
     t = cambia_re(t, r'<span class="chart__legend-swatch" style="background: var\(--red\)"></span>', '<span class="chart__legend-swatch chart__legend-swatch--hoy"></span>')
-    i = t.index('data-chart="ratio"'); j = t.index('</p>', t.index('<div class="chapter__body">', i)) + 4
-    t = t[:j] + '\n          ' + corte(r, l, 'raiz', VIVIENDA, 45, 151) + t[j:]
-    i = t.index('data-chart="tenencia"'); j = t.index('</p>', t.index('<div class="chapter__body">', i)) + 4
-    t = t[:j] + '\n          ' + corte(r, l, 'inquilinos', GENERACIONAL, 142, 196) + t[j:]
 
     # ── capítulo 3: el simulador y las palancas
     ejes = dict(anio=re.findall(r'cap03-sim__axis-label"[^>]*>([^<]*)<', sim)[1], mill=re.findall(r'cap03-sim__axis-y"[^>]*>([^<]*)<', sim)[1], tres=re.search(r'>\s*(3 M ·[^<]*)<', sim).group(1).strip(),
@@ -198,18 +156,11 @@ def monta(l, ruta, r):
     t = cambia(t, sim, f'<svg data-sim-svg role="img" aria-label="{aria(sim)}" ' + ' '.join(f'data-{k}="{v.replace(chr(34), "&quot;")}"' for k, v in ejes.items()) + '></svg>')
     t = cambia_re(t, r'<span class="cap03-sim__slider-marks">(.*?)</span>\s*</label>', lambda m: '<span class="cap03-sim__slider-marks">' + ' '.join(f'<span style="--p:{p}">{s}</span>' for p, s in zip(('.0897', '.4872', '.7', '1'), re.findall(r'<span>(.*?)</span>', m.group(1)))) + '</span>\n            </label>')
     t = cambia(t, '<div class="cap03-sim" data-cap03-sim>', '<div class="cap03-sim entra" data-cap03-sim>')
-    subs = [m.start() for m in re.finditer(r'<h3 class="cap03__sub">', t)]
-    j = t.index('</h3>', subs[1]) + 5
-    t = t[:j] + '\n        ' + corte(r, l, 'abrirlo', VIVIENDA, 324, 381, sangria='        ') + t[j:]
     t = cambia_re(t, r' style="--tone:#[0-9A-Fa-f]{6}"', '', 11)
     t = cambia_re(t, r'(<h4 class="cap03-ficha__titulo">)', r'<span class="cap03-ficha__dibujo" aria-hidden="true"></span>\1', 11)
     t = t.replace('<div class="cap03-tabs" data-cap03-tabs>', '<div class="cap03-tabs entra" data-cap03-tabs>')
 
     # ── capítulo 4
-    i = t.index('id="regular"'); j = t.index('<div class="chapter__body">', i)
-    t = t[:j] + corte(r, l, 'congelar', VIVIENDA, 183, 245, sangria='        ') + '\n        ' + t[j:]
-    i = t.index('id="regular"'); j = t.index('<div class="cap03-tabs', i)
-    t = t[:j] + corte(r, l, 'alquiler', BAJAR, 0, None, 571, sangria='        ') + '\n        ' + t[j:]
     t = cambia(t, '<article class="cap04-paper">', '<article class="cap04-paper entra">')
     t = cambia(t, '<div class="container container--wide book-close__inner">', '<div class="container container--wide book-close__inner entra">')
     return junta(t)
