@@ -1,308 +1,109 @@
-/* Cap. 01 · "Por qué no construimos"
-   Mapa de Madrid con tres zoom-ins: 22 sectores PGOU-97 anulados (A),
-   Operación Campamento (B), Cocheras de Cuatro Caminos (C).
-   Stack: MapLibre GL JS + OpenFreeMap (estilo positron). */
+/* Capítulo 1: el mapa de los casos. MapLibre GL JS sobre OpenFreeMap, con el dibujo y la letra de los vídeos.
+   La librería se carga al acercarse. La atribución va en el pie; la pide la licencia ODbL. */
+import { sigue } from './pasos.js';
 
-(() => {
-  const root = document.querySelector("[data-cap01-mapa]");
-  if (!root) return;
-  if (typeof maplibregl === "undefined") {
-    console.warn("[cap01] MapLibre no disponible");
-    return;
-  }
+const VISTAS = {
+  B: { center: [-3.771, 40.403], zoom: 13.55, pitch: 30, bearing: -10 },
+  C: { center: [-3.7035, 40.4485], zoom: 15.5, pitch: 35, bearing: 15 },
+  D: { center: [-3.700, 40.420], zoom: 9.4 },
+  E: { center: [-3.5176, 40.3565], zoom: 13.2, pitch: 25, bearing: -8 },
+  F: { center: [-3.8714, 40.4732], zoom: 13.0, pitch: 25, bearing: 10 },
+};
+/* en una pantalla estrecha, un poco más lejos para que quepa lo mismo */
+const LEJOS = { B: .9, C: .4, D: .75, E: .5, F: .5 };
+/* y estas tres se encuadran por lo que tiene que caber */
+const ENCUADRES = { 0: [[-3.855, 40.31], [-3.465, 40.535]], A: [[-3.805, 40.335], [-3.515, 40.51]], cierre: [[-9.4, 36.0], [3.6, 43.9]] };
 
-  const VISTAS = {
-    "0":      { center: [-3.703, 40.430],   zoom: 10.2, pitch: 0,  bearing: 0,   title: "// Madrid · PGOU 1997",     body: "El plano general que sigue rigiendo." },
-    "A":      { center: [-3.620, 40.430],   zoom: 10.6, pitch: 0,  bearing: 0,   title: "// 22 sectores anulados",    body: "Sentencias TS · 28 sep 2012." },
-    "B":      { center: [-3.771, 40.403],   zoom: 14.0, pitch: 30, bearing: -10, title: "// Operación Campamento",    body: "211 ha · 10.700 viv · desde 1989." },
-    "C":      { center: [-3.7035, 40.4485], zoom: 15.5, pitch: 35, bearing: 15,  title: "// Cocheras Cuatro Caminos", body: "Antonio Palacios · 1919." },
-    "D":      { center: [-3.700, 40.420],   zoom: 9.4,  pitch: 0,  bearing: 0,   title: "// la corona",               body: "Once alcaldes piden zona tensionada." },
-    "E":      { center: [-3.5176, 40.3565], zoom: 13.2, pitch: 25, bearing: -8,  title: "// Rivas-Vaciamadrid",       body: "Avance PGOU · 5 jun 2025." },
-    "F":      { center: [-3.8714, 40.4732], zoom: 13.0, pitch: 25, bearing: 10,  title: "// Majadahonda",             body: "Arroyo del Arcipreste · 20 años." },
-    "cierre": { center: [-3.500, 40.300],   zoom: 5.4,  pitch: 0,  bearing: 0,   title: "// España",                  body: "Casos por todo el país." },
-  };
+const NOMBRES = {
+  es: { B: 'Operación Campamento', C: 'Cocheras Cuatro Caminos', E: 'Rivas-Vaciamadrid', F: 'Majadahonda', G: 'A Coruña', H: 'Zaragoza', I: 'Sevilla', J: 'Valencia', K: 'Tiana', L: 'Calvià' },
+  en: { B: 'Operación Campamento', C: 'Cuatro Caminos depots', E: 'Rivas-Vaciamadrid', F: 'Majadahonda', G: 'A Coruña', H: 'Zaragoza', I: 'Sevilla', J: 'Valencia', K: 'Tiana', L: 'Calvià' },
+  ca: { B: 'Operació Campament', C: 'Cotxeres de Cuatro Caminos', E: 'Rivas-Vaciamadrid', F: 'Majadahonda', G: 'A Corunya', H: 'Saragossa', I: 'Sevilla', J: 'València', K: 'Tiana', L: 'Calvià' },
+};
+const PINES = { B: [-3.771, 40.403], C: [-3.7035, 40.4485], E: [-3.5176, 40.3565], F: [-3.8714, 40.4732], G: [-8.395, 43.371], H: [-0.887, 41.649], I: [-5.984, 37.388], J: [-0.376, 39.470], K: [2.270, 41.474], L: [2.502, 39.564] };
+/* en cada paso, solo los casos de los que se habla */
+const A_LA_VISTA = { B: 'B', C: 'C', D: 'EF', E: 'E', F: 'F', cierre: 'GHIJKL' };
+const ROTULADOS = ['Majadahonda', 'Rivas-Vaciamadrid', 'A Coruña', 'Zaragoza', 'Sevilla', 'València', 'Valencia', 'Tiana', 'Calvià'];
 
-  const COLORS = {
-    paper: "#F4EFE2",
-    paperSoft: "#FAF6ED",
-    paperDeep: "#ECE5D2",
-    rule: "#D9D2C0",
-    ink: "#1A1C24",
-    inkSoft: "#535868",
-    inkMute: "#8A8E9C",
-    red: "#C13027",
-    redPastel: "#F5C6BF",
-    green: "#2F8A6B",
-  };
+const TINTA = '#161616', ROJO = '#E05656', tramo = (...p) => ['interpolate', ['linear'], ['zoom'], ...p];
+const capa = (id, sl, type, paint, extra = {}) => ({ id, source: 'openfreemap', 'source-layer': sl, type, paint, ...extra });
+const vias = (id, clases, borde, relleno, minzoom = 0) => [
+  capa(`${id}-borde`, 'transportation', 'line', { 'line-color': borde[0], 'line-width': tramo(...borde[1]) }, { filter: ['in', 'class', ...clases], minzoom, layout: { 'line-join': 'round', 'line-cap': 'round' } }),
+  capa(id, 'transportation', 'line', { 'line-color': relleno[0], 'line-width': tramo(...relleno[1]) }, { filter: ['in', 'class', ...clases], minzoom, layout: { 'line-join': 'round', 'line-cap': 'round' } }),
+];
+const letras = (id, clases, size, color, extra = {}) => capa(id, 'place', 'symbol', { 'text-color': color, 'text-halo-color': '#F6F6F3', 'text-halo-width': 2 }, {
+  filter: ['all', ['in', 'class', ...clases], ['!in', 'name', ...ROTULADOS]], ...extra, layout: { 'text-field': ['coalesce', ['get', 'name:latin'], ['get', 'name']], 'text-font': ['DM Mono'], 'text-size': size, 'text-letter-spacing': -.02, 'text-max-width': 9, 'text-padding': 6 },
+});
+const estilo = {
+  version: 8,
+  glyphs: `${new URL('assets/fuentes/mapa/', import.meta.url).href}{fontstack}/{range}.pbf`,
+  sources: { openfreemap: { type: 'vector', url: 'https://tiles.openfreemap.org/planet' } },
+  layers: [
+    { id: 'papel', type: 'background', paint: { 'background-color': '#F6F6F3' } },
+    capa('verde', 'landcover', 'fill', { 'fill-color': '#D3EBDF', 'fill-opacity': tramo(6, .5, 11, .9) }, { filter: ['in', 'class', 'wood', 'grass', 'park'] }),
+    capa('parques', 'park', 'fill', { 'fill-color': '#D3EBDF', 'fill-opacity': .55 }, { minzoom: 8 }),
+    capa('agua', 'water', 'fill', { 'fill-color': '#A9CFF0', 'fill-outline-color': '#3A77E6' }),
+    capa('rios', 'waterway', 'line', { 'line-color': '#A9CFF0', 'line-width': tramo(8, .8, 15, 4) }),
+    capa('fronteras', 'boundary', 'line', { 'line-color': '#5E6368', 'line-width': tramo(5, 1.1, 11, 1.6), 'line-dasharray': [4, 3] }, { filter: ['all', ['<=', 'admin_level', 4], ['!=', 'maritime', 1]] }),
+    ...vias('calles', ['minor', 'service', 'track'], ['#C9CDD0', [12, .7, 16, 6]], ['#FFFFFF', [12, .3, 16, 3.6]], 12),
+    ...vias('avenidas', ['secondary', 'tertiary'], ['#9A9EA2', [9, .7, 16, 9]], ['#FFFFFF', [9, .2, 16, 6]], 9),
+    ...vias('autovias', ['primary', 'trunk', 'motorway'], [TINTA, [6, .6, 10, 2.6, 16, 13]], ['#FBE3AE', [6, .1, 10, 1, 16, 9]], 6),
+    capa('edificios', 'building', 'fill', { 'fill-color': '#FFFFFF', 'fill-outline-color': TINTA, 'fill-opacity': tramo(13, 0, 14, 1) }, { minzoom: 13 }),
+    letras('barrios', ['suburb', 'neighbourhood', 'village'], 12, '#45484C', { minzoom: 11.5 }),
+    letras('ciudades', ['city', 'town'], tramo(5, 12, 9, 13, 14, 17), TINTA),
+  ],
+};
 
-  /* Estilo cartográfico minimal sobre vector tiles de OpenFreeMap.
-     Layers seleccionados para encajar con la paleta crema/rojo del site. */
-  const style = {
-    version: 8,
-    name: "tresmillones-positron",
-    glyphs: "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
-    sources: {
-      openfreemap: {
-        type: "vector",
-        url: "https://tiles.openfreemap.org/planet",
-      },
-    },
-    layers: [
-      { id: "background", type: "background", paint: { "background-color": COLORS.paper } },
-      {
-        id: "water",
-        source: "openfreemap", "source-layer": "water",
-        type: "fill",
-        paint: { "fill-color": "#D7CFB9" },
-      },
-      {
-        id: "landcover-park",
-        source: "openfreemap", "source-layer": "landcover",
-        type: "fill",
-        filter: ["in", "class", "wood", "grass", "park"],
-        paint: { "fill-color": "#E8DFC7", "fill-opacity": 0.55 },
-      },
-      {
-        id: "roads-minor",
-        source: "openfreemap", "source-layer": "transportation",
-        type: "line",
-        filter: ["in", "class", "minor", "service", "track"],
-        minzoom: 12,
-        paint: { "line-color": COLORS.paperDeep, "line-width": ["interpolate", ["linear"], ["zoom"], 12, 0.4, 18, 1.4] },
-      },
-      {
-        id: "roads-secondary",
-        source: "openfreemap", "source-layer": "transportation",
-        type: "line",
-        filter: ["in", "class", "secondary", "tertiary"],
-        paint: { "line-color": "#C9C0A8", "line-width": ["interpolate", ["linear"], ["zoom"], 9, 0.4, 16, 1.6] },
-      },
-      {
-        id: "roads-primary",
-        source: "openfreemap", "source-layer": "transportation",
-        type: "line",
-        filter: ["in", "class", "primary", "trunk", "motorway"],
-        paint: { "line-color": "#B5AB91", "line-width": ["interpolate", ["linear"], ["zoom"], 8, 0.6, 16, 2.4] },
-      },
-      {
-        id: "buildings",
-        source: "openfreemap", "source-layer": "building",
-        type: "fill",
-        minzoom: 13,
-        paint: {
-          "fill-color": "#E2D9C2",
-          "fill-outline-color": "#CFC5AB",
-          "fill-opacity": ["interpolate", ["linear"], ["zoom"], 13, 0, 14, 0.7],
-        },
-      },
-      {
-        id: "boundary",
-        source: "openfreemap", "source-layer": "boundary",
-        type: "line",
-        filter: ["<=", "admin_level", 6],
-        paint: { "line-color": COLORS.rule, "line-width": 0.6, "line-dasharray": [2, 2] },
-      },
-      {
-        id: "place-major",
-        source: "openfreemap", "source-layer": "place",
-        type: "symbol",
-        filter: ["in", "class", "city", "town"],
-        layout: {
-          "text-field": ["get", "name"],
-          "text-font": ["Noto Sans Regular"],
-          "text-size": ["interpolate", ["linear"], ["zoom"], 8, 11, 14, 14],
-          "text-letter-spacing": 0.06,
-          "text-transform": "uppercase",
-        },
-        paint: {
-          "text-color": COLORS.ink,
-          "text-halo-color": COLORS.paperSoft,
-          "text-halo-width": 1.4,
-        },
-      },
-      {
-        id: "place-suburb",
-        source: "openfreemap", "source-layer": "place",
-        type: "symbol",
-        filter: ["in", "class", "suburb", "neighbourhood", "village"],
-        minzoom: 11,
-        layout: {
-          "text-field": ["get", "name"],
-          "text-font": ["Noto Sans Regular"],
-          "text-size": 10,
-          "text-letter-spacing": 0.04,
-        },
-        paint: {
-          "text-color": COLORS.inkSoft,
-          "text-halo-color": COLORS.paperSoft,
-          "text-halo-width": 1.2,
-        },
-      },
-    ],
-  };
+function carga() {
+  const base = 'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl';
+  document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: `${base}.css` }));
+  return new Promise((si, no) => document.head.append(Object.assign(document.createElement('script'), { src: `${base}.js`, onload: si, onerror: no })));
+}
 
-  const map = new maplibregl.Map({
-    container: "cap01-map",
-    style,
-    center: VISTAS["0"].center,
-    zoom: VISTAS["0"].zoom,
-    minZoom: 8,
-    maxZoom: 17,
-    attributionControl: false,
-    cooperativeGestures: true,
+function monta(caja) {
+  const nombres = NOMBRES[document.documentElement.lang] || NOMBRES.es, quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let paso = '0', listo = false;
+  const map = new maplibregl.Map({ container: caja, style: estilo, bounds: ENCUADRES[0], minZoom: 3.6, maxZoom: 17, attributionControl: false, cooperativeGestures: true, fadeDuration: quieto ? 0 : 200 });
+  const pines = Object.entries(PINES).map(([id, punto]) => {
+    const element = document.createElement('div');
+    element.className = 'cap01-pin is-hidden';
+    element.innerHTML = '<b></b>';
+    element.firstChild.textContent = nombres[id];
+    new maplibregl.Marker({ element, anchor: id === 'L' ? 'top' : 'bottom' }).setLngLat(punto).addTo(map);
+    return [id, element];
   });
-
-  // Atribución movida al footer global; la requiere la licencia ODbL.
-
-  map.on("load", async () => {
-    /* 22 sectores anulados PGOU-97 */
-    try {
-      const res = await fetch("data/madrid-sectores.geojson");
-      const sectores = await res.json();
-      map.addSource("sectores", { type: "geojson", data: sectores });
-      map.addLayer({
-        id: "sectores-fill",
-        type: "fill",
-        source: "sectores",
-        paint: {
-          "fill-color": COLORS.red,
-          "fill-opacity": 0.18,
-        },
-      });
-      map.addLayer({
-        id: "sectores-line",
-        type: "line",
-        source: "sectores",
-        paint: {
-          "line-color": COLORS.red,
-          "line-width": 1.2,
-          "line-dasharray": [3, 2],
-        },
-      });
-    } catch (err) {
-      console.warn("[cap01] no se pudo cargar madrid-sectores.geojson", err);
-    }
-
-    /* Marcadores Madrid metropolitano */
-    addPin([-3.771, 40.403],   "B", "Operación Campamento");
-    addPin([-3.7035, 40.4485], "C", "Cocheras Cuatro Caminos");
-    addPin([-3.5176, 40.3565], "E", "Rivas-Vaciamadrid");
-    addPin([-3.8714, 40.4732], "F", "Majadahonda");
-    /* Marcadores nacionales (sólo visibles en step cierre) */
-    addPin([-8.395,  43.371],  "G", "A Coruña · O Castrillón");
-    addPin([-0.887,  41.649],  "H", "Zaragoza · barrio Jesús");
-    addPin([-5.984,  37.388],  "I", "Sevilla · Cortijo del Cuarto");
-    addPin([-0.376,  39.470],  "J", "Valencia · cuarteles");
-    addPin([ 2.270,  41.474],  "K", "Tiana · Barcelona");
-    addPin([ 2.502,  39.564],  "L", "Calvià · Mallorca");
+  const ve = primera => {
+    const vista = ENCUADRES[paso] ? map.cameraForBounds(ENCUADRES[paso], { padding: { top: 46, bottom: 26, left: caja.clientWidth < 520 ? 14 : 40, right: caja.clientWidth < 520 ? 14 : 40 } }) : VISTAS[paso];
+    const destino = { pitch: 0, bearing: 0, ...vista };
+    if (caja.clientWidth < 520) destino.zoom -= LEJOS[paso] || 0;
+    if (primera || quieto) map.jumpTo(destino); else map.flyTo({ ...destino, duration: 1500, curve: 1.3, essential: true });
+    pines.forEach(([id, el]) => {
+      el.classList.toggle('is-hidden', !(A_LA_VISTA[paso] || '').includes(id));
+      el.classList.toggle('is-active', id === paso);
+    });
+    if (!listo) return;
+    const campamento = ['==', ['get', 'id'], 'campamento'], [f, l] = { A: [.62, 3], B: [['case', campamento, .55, .12], ['case', campamento, 4, 1.4]], C: [.1, 1.2], E: [.1, 1.2], F: [.1, 1.2] }[paso] || [.38, 2.2];
+    map.setPaintProperty('sectores', 'fill-opacity', f);
+    map.setPaintProperty('sectores-borde', 'line-width', l);
+    map.setLayoutProperty('sectores-nombre', 'visibility', paso === 'A' ? 'visible' : 'none');
+  };
+  sigue([...document.querySelectorAll('.cap01-step')], p => { const primera = paso === p; paso = p; ve(primera); });
+  map.on('load', () => {
+    map.addSource('sectores', { type: 'geojson', data: new URL('data/madrid-sectores.geojson', import.meta.url).href });
+    map.addLayer({ id: 'sectores', type: 'fill', source: 'sectores', paint: { 'fill-color': ROJO, 'fill-opacity': .38 } }, 'barrios');
+    map.addLayer({ id: 'sectores-borde', type: 'line', source: 'sectores', paint: { 'line-color': TINTA, 'line-width': 2.2, 'line-dasharray': [2.4, 1.6] }, layout: { 'line-join': 'round' } }, 'barrios');
+    map.addLayer({ id: 'sectores-nombre', type: 'symbol', source: 'sectores', paint: { 'text-color': TINTA, 'text-halo-color': '#FFFFFF', 'text-halo-width': 2.2 }, layout: { visibility: 'none', 'text-field': ['get', 'nombre'], 'text-font': ['DM Mono'], 'text-size': caja.clientWidth < 520 ? 11.5 : 13, 'text-letter-spacing': -.02, 'text-line-height': 1.05, 'text-max-width': caja.clientWidth < 520 ? 6.2 : 8, 'text-allow-overlap': true } });
+    listo = true;
+    ve(true);
   });
+  new ResizeObserver(() => { map.resize(); ve(true); }).observe(caja);
+}
 
-  function addPin(lngLat, label, title) {
-    const el = document.createElement("div");
-    el.className = "cap01-pin";
-    el.dataset.label = label;
-    el.title = title;
-    /* Pins nacionales (G..L) ocultos por defecto; se muestran en step cierre */
-    if (["G", "H", "I", "J", "K", "L"].includes(label)) el.classList.add("is-hidden");
-    new maplibregl.Marker({ element: el, anchor: "bottom" }).setLngLat(lngLat).addTo(map);
+const caja = document.getElementById('cap01-map');
+if (caja) {
+  const empieza = () => carga().then(() => monta(caja)).catch(e => console.warn('[mapa] no se pudo cargar', e));
+  if (!('IntersectionObserver' in window)) empieza();
+  else {
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); empieza(); } }, { rootMargin: '1400px 0px' });
+    io.observe(caja);
   }
-
-  /* Highlights por step: qué sectores enfatizar y qué pin destacar */
-  function setHighlight(step) {
-    if (map.getLayer("sectores-fill")) {
-      const filterCampamento = ["==", ["get", "id"], "campamento"];
-      if (step === "B") {
-        map.setPaintProperty("sectores-fill", "fill-opacity", ["case", filterCampamento, 0.45, 0.05]);
-        map.setPaintProperty("sectores-line", "line-width",   ["case", filterCampamento, 2.0,  0.6 ]);
-      } else if (step === "A") {
-        map.setPaintProperty("sectores-fill", "fill-opacity", 0.28);
-        map.setPaintProperty("sectores-line", "line-width",   1.4);
-      } else if (step === "C" || step === "E" || step === "F") {
-        map.setPaintProperty("sectores-fill", "fill-opacity", 0.06);
-        map.setPaintProperty("sectores-line", "line-width",   0.5);
-      } else {
-        map.setPaintProperty("sectores-fill", "fill-opacity", 0.18);
-        map.setPaintProperty("sectores-line", "line-width",   1.2);
-      }
-    }
-    /* Pins Madrid metropolitanos: visibles siempre, activos solo en su step.
-       Pins nacionales (G..L): solo visibles+activos en el step cierre. */
-    const madrid = ["B", "C", "E", "F"];
-    const nacional = ["G", "H", "I", "J", "K", "L"];
-    madrid.forEach((lbl) => {
-      const pin = document.querySelector(`.cap01-pin[data-label='${lbl}']`);
-      if (!pin) return;
-      pin.classList.toggle("is-active", step === lbl);
-      pin.classList.toggle("is-hidden", step === "cierre");
-    });
-    nacional.forEach((lbl) => {
-      const pin = document.querySelector(`.cap01-pin[data-label='${lbl}']`);
-      if (!pin) return;
-      pin.classList.toggle("is-hidden", step !== "cierre");
-      pin.classList.toggle("is-active", step === "cierre");
-    });
-  }
-
-  function setStep(step) {
-    const v = VISTAS[step] || VISTAS["0"];
-    map.flyTo({
-      center: v.center,
-      zoom: v.zoom,
-      pitch: v.pitch,
-      bearing: v.bearing,
-      duration: 1100,
-      curve: 1.4,
-      essential: true,
-    });
-    const legend = document.querySelector("[data-cap01-legend]");
-    if (legend) {
-      legend.dataset.step = step;
-      const t = legend.querySelector("[data-legend-title]");
-      const b = legend.querySelector("[data-legend-body]");
-      if (t) t.textContent = v.title;
-      if (b) b.textContent = v.body;
-    }
-    setHighlight(step);
-  }
-
-  /* Scrollytelling: dispara el flyTo en cuanto el step empieza a aparecer
-     por la mitad inferior del viewport. Así, cuando el lector llega al
-     copy (mirando hacia el centro), la cámara ya está casi en su sitio.
-     Zona activa: 60%–90% del alto del viewport. */
-  const steps = Array.from(document.querySelectorAll(".cap01-step"));
-  let currentStep = "0";
-
-  function activate(s, el) {
-    if (!s || s === currentStep) return;
-    currentStep = s;
-    steps.forEach((it) => it.classList.toggle("is-active", it === el));
-    setStep(s);
-  }
-
-  if (steps.length && "IntersectionObserver" in window) {
-    /* Trigger principal: aparece por abajo → activa */
-    const enterIO = new IntersectionObserver(
-      (entries) => {
-        const incoming = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        for (const e of incoming) activate(e.target.dataset.step, e.target);
-      },
-      { rootMargin: "-60% 0px -10% 0px", threshold: 0 }
-    );
-    steps.forEach((s) => enterIO.observe(s));
-
-    /* Trigger inverso: si el usuario vuelve hacia arriba, reactivar el
-       step previo cuando su parte inferior entra en la mitad superior. */
-    const upIO = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.boundingClientRect.top - a.boundingClientRect.top);
-        for (const e of visible) activate(e.target.dataset.step, e.target);
-      },
-      { rootMargin: "-10% 0px -60% 0px", threshold: 0 }
-    );
-    steps.forEach((s) => upIO.observe(s));
-  }
-})();
+}

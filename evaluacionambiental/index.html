@@ -10,12 +10,17 @@
   <meta property="og:title" content="Ley de Evaluación Ambiental · el caso extremo" />
   <meta property="og:description" content="Sobre el papel: 22-24 meses. En la realidad: 10-15 años, hasta 28 en los casos extremos. Por qué." />
   <meta property="og:locale" content="es_ES" />
+  <meta property="og:image" content="https://tresmillonesdeviviendas.es/assets/tarjeta-ev.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Roboto+Mono:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preload" href="../assets/fuentes/dm-mono-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../assets/fuentes/dm-mono-500.woff2" as="font" type="font/woff2" crossorigin />
 
-  <link rel="stylesheet" href="../styles.css?v=20260519C" />
+  <link rel="stylesheet" href="../styles.css?v=20261227a" />
+  <script>document.documentElement.classList.add('con-js')</script>
 </head>
 <body>
   <a href="#main" class="skip">Ir al contenido</a>
@@ -42,7 +47,8 @@
     <!-- HERO -->
     <section class="ev-hero">
       <div class="container container--wide ev-hero__inner">
-        <p class="ev-hero__kicker">// caso extremo · ley de evaluación ambiental</p>
+        <span class="ev-hero__dibujo" aria-hidden="true"></span>
+        <p class="ev-hero__kicker">caso extremo · ley de evaluación ambiental</p>
         <h1 class="ev-hero__title">
           <span class="ev-hero__line">Sobre el papel: <span class="num num--green">22-24 meses</span>.</span>
           <span class="ev-hero__line">En la realidad: <span class="num num--red">10-15 años</span>. Hasta <span class="num num--red">28</span> en los casos extremos.</span>
@@ -54,27 +60,31 @@
     <!-- 01 · MARCO NORMATIVO -->
     <section id="marco" class="chapter chapter--red ev-section">
       <div class="container chapter__inner">
-        <span class="chapter__bignum" aria-hidden="true">01</span>
-        <p class="chapter__head"><span class="ch-num">01</span> el marco</p>
-        <h2 class="chapter__title">Dos procedimientos paralelos sobre el mismo proyecto.</h2>
+        <div class="chapter__cab entra">
+          <div class="chapter__rotulo">
+            <p class="chapter__head"><span class="ch-num">01</span> el marco</p>
+            <h2 class="chapter__title">Dos procedimientos paralelos sobre el mismo proyecto.</h2>
+          </div>
+          <span class="chapter__escena" aria-hidden="true"></span>
+        </div>
 
         <div class="chapter__body">
           <p>La <strong>Ley 21/2013 de Evaluación Ambiental</strong> traspone a la vez dos directivas: la <em>2001/42/CE</em> sobre planes (la <strong>Evaluación Ambiental Estratégica, EAE</strong>) y la <em>2014/52/UE</em> sobre proyectos (la <strong>Evaluación de Impacto Ambiental, EIA</strong>). Modificada por la Ley 9/2018, la Ley 7/2021 (integración climática) y el RD 445/2023, su arquitectura es dual y, sobre el papel, complementaria. En la práctica, hace que un mismo desarrollo residencial pase por dos circuitos administrativos distintos.</p>
         </div>
 
-        <div class="ev-tres">
+        <div class="ev-tres entra">
           <article class="ev-tres__card">
-            <p class="ev-tres__tag">// EAE · estratégica</p>
+            <p class="ev-tres__tag">EAE · estratégica</p>
             <p class="ev-tres__head">Aplica a planes</p>
             <p class="ev-tres__body">Sobre los <strong>instrumentos urbanísticos</strong>: Plan General, planes parciales, modificaciones puntuales. Antes de que el suelo cambie de clase, hay que evaluar el plan que lo permite.</p>
           </article>
           <article class="ev-tres__card">
-            <p class="ev-tres__tag">// EIA · proyecto</p>
+            <p class="ev-tres__tag">EIA · proyecto</p>
             <p class="ev-tres__head">Aplica a obras</p>
             <p class="ev-tres__body">Sobre <strong>proyectos concretos</strong> (residenciales >5 ha entran obligatoriamente). Una vez el plan está aprobado, cada actuación dentro de él vuelve a evaluarse.</p>
           </article>
           <article class="ev-tres__card">
-            <p class="ev-tres__tag">// + sectoriales</p>
+            <p class="ev-tres__tag">+ sectoriales</p>
             <p class="ev-tres__head">Encima, en paralelo</p>
             <p class="ev-tres__body">Y a esto se le suman <strong>informes concurrentes</strong> de la confederación hidrográfica, costas, carreteras, AESA, patrimonio, telecos. Sin ventanilla única. Cada uno con sus plazos. El silencio de cualquiera puede ser un veto.</p>
           </article>
@@ -89,95 +99,29 @@
     <!-- 02 · TIMELINE PRINCIPAL -->
     <section id="timeline" class="chapter ev-section">
       <div class="container chapter__inner">
-        <span class="chapter__bignum" aria-hidden="true">02</span>
-        <p class="chapter__head"><span class="ch-num">02</span> sobre el papel · en la realidad</p>
-        <h2 class="chapter__title">Seis casos, treinta años en el eje.</h2>
-        <p class="chapter__lede">
+        <div class="chapter__cab entra">
+          <div class="chapter__rotulo">
+            <p class="chapter__head"><span class="ch-num">02</span> sobre el papel · en la realidad</p>
+            <h2 class="chapter__title">Seis casos, treinta años en el eje.</h2>
+            <p class="chapter__lede">
           Cada barra es un PGOU o un gran desarrollo. La banda verde, la zona verde-pastel del eje son los 22-24 meses legales. Lo demás es lo que tardó realmente.
         </p>
+          </div>
+          <span class="chapter__escena" aria-hidden="true"></span>
+        </div>
 
-        <figure class="ev-timeline-fig">
+        <figure class="ev-timeline-fig entra">
           <div class="ev-timeline-fig__plot">
-            <svg viewBox="0 0 720 420" role="img" aria-label="Timeline horizontal de seis grandes desarrollos urbanísticos españoles entre 1997 y 2027, mostrando duración real frente al plazo legal de la EAE">
-
-              <!-- Eje X: años 1997..2027 (30 años; util 60..680 → 620px → 20.67px/año) -->
-              <g class="ev-tl-axis">
-                <line x1="60" y1="350" x2="680" y2="350" stroke="#0F1118" stroke-width="1"/>
-                <!-- ticks cada 5 años -->
-                <g><line x1="60"  y1="350" x2="60"  y2="356"/><text x="60"  y="372">1997</text></g>
-                <g><line x1="163" y1="350" x2="163" y2="356"/><text x="163" y="372">2002</text></g>
-                <g><line x1="267" y1="350" x2="267" y2="356"/><text x="267" y="372">2007</text></g>
-                <g><line x1="370" y1="350" x2="370" y2="356"/><text x="370" y="372">2012</text></g>
-                <g><line x1="473" y1="350" x2="473" y2="356"/><text x="473" y="372">2017</text></g>
-                <g><line x1="577" y1="350" x2="577" y2="356"/><text x="577" y="372">2022</text></g>
-                <g><line x1="680" y1="350" x2="680" y2="356"/><text x="680" y="372">2027</text></g>
-                <text class="ev-tl-axis-title" x="370" y="396">año</text>
-              </g>
-
-              <!-- Banda "22-24 meses legales" como referencia: ~2 años = ~41px -->
-              <g class="ev-tl-legal">
-                <rect x="60" y="20" width="41" height="320" fill="#A2C8B5" fill-opacity="0.18" stroke="none"/>
-                <text x="105" y="34" class="ev-tl-legal-label">↑ 22-24 meses · plazo legal de la EAE</text>
-              </g>
-
-              <!-- Cada caso: una fila con barra + etiqueta + estado final -->
-              <!-- Madrid sureste · 1997-2027 (28 años) → x=60..639 -->
-              <g class="ev-tl-row" data-row="madrid-se">
-                <text class="ev-tl-row-name" x="60" y="62">Madrid sureste · Berrocales, Valdecarros, Cerros, Ahijones</text>
-                <rect x="60" y="72" width="579" height="20" fill="#C13027" fill-opacity="0.55" stroke="#C13027" stroke-width="0.6"/>
-                <!-- Marker: anulación 2003-2012 (~ x=185..370) -->
-                <line x1="370" y1="68" x2="370" y2="96" stroke="#0F1118" stroke-width="1.2" stroke-dasharray="2 2"/>
-                <text x="372" y="86" class="ev-tl-mark">STS 2012 · anulados</text>
-                <!-- 28 años -->
-                <text x="643" y="86" class="ev-tl-row-end">28 años · 100.000 viv</text>
-              </g>
-
-              <!-- Madrid Nuevo Norte · 1997-2023 (26 años) → x=60..597 -->
-              <g class="ev-tl-row" data-row="mnn">
-                <text class="ev-tl-row-name" x="60" y="112">Madrid Nuevo Norte · Chamartín</text>
-                <rect x="60" y="122" width="537" height="20" fill="#C13027" fill-opacity="0.40" stroke="#C13027" stroke-width="0.6"/>
-                <line x1="535" y1="118" x2="535" y2="146" stroke="#0F1118" stroke-width="1.2" stroke-dasharray="2 2"/>
-                <text x="537" y="136" class="ev-tl-mark">STSJ Madrid 14/2/2023 · validado</text>
-                <text x="601" y="136" class="ev-tl-row-end">26 años · 10.500 viv</text>
-              </g>
-
-              <!-- Torremolinos · ~2012-2024 (12 años) → x=370..619 -->
-              <g class="ev-tl-row" data-row="torremolinos">
-                <text class="ev-tl-row-name" x="60" y="162">Torremolinos · PGOU 2020</text>
-                <rect x="370" y="172" width="249" height="20" fill="#C13027" fill-opacity="0.55" stroke="#C13027" stroke-width="0.6"/>
-                <line x1="619" y1="168" x2="619" y2="196" stroke="#0F1118" stroke-width="1.2" stroke-dasharray="2 2"/>
-                <text x="621" y="186" class="ev-tl-mark">STS 17/1/2024 · anulado</text>
-                <text x="60" y="186" class="ev-tl-row-end" text-anchor="start">12 años</text>
-              </g>
-
-              <!-- Marbella · 2010-2015 (5 años) → x=329..432 -->
-              <g class="ev-tl-row" data-row="marbella">
-                <text class="ev-tl-row-name" x="60" y="212">Marbella · PGOU 2010</text>
-                <rect x="329" y="222" width="103" height="20" fill="#C13027" fill-opacity="0.55" stroke="#C13027" stroke-width="0.6"/>
-                <line x1="432" y1="218" x2="432" y2="246" stroke="#0F1118" stroke-width="1.2" stroke-dasharray="2 2"/>
-                <text x="434" y="236" class="ev-tl-mark">STS 27-28/10/2015 · anulado</text>
-                <text x="60" y="236" class="ev-tl-row-end" text-anchor="start">5 años · 16.500 viv ilegales</text>
-              </g>
-
-              <!-- Chiclana · ~2010-2020 → x=329..535 -->
-              <g class="ev-tl-row" data-row="chiclana">
-                <text class="ev-tl-row-name" x="60" y="262">Chiclana de la Frontera · PGOU</text>
-                <rect x="329" y="272" width="206" height="20" fill="#C13027" fill-opacity="0.55" stroke="#C13027" stroke-width="0.6"/>
-                <line x1="535" y1="268" x2="535" y2="296" stroke="#0F1118" stroke-width="1.2" stroke-dasharray="2 2"/>
-                <text x="537" y="286" class="ev-tl-mark">STS 15/5/2020 · confirma anulación</text>
-                <text x="60" y="286" class="ev-tl-row-end" text-anchor="start">10 años · 86.000 hab</text>
-              </g>
-
-              <!-- ZAL Valencia · ~2018-2024 → x=494..619 -->
-              <g class="ev-tl-row" data-row="zal-valencia">
-                <text class="ev-tl-row-name" x="60" y="312">ZAL · puerto de Valencia</text>
-                <rect x="494" y="322" width="125" height="20" fill="#C13027" fill-opacity="0.55" stroke="#C13027" stroke-width="0.6"/>
-                <line x1="619" y1="318" x2="619" y2="346" stroke="#0F1118" stroke-width="1.2" stroke-dasharray="2 2"/>
-                <text x="621" y="336" class="ev-tl-mark">STS 2024 · anulado</text>
-                <text x="60" y="336" class="ev-tl-row-end" text-anchor="start">772.961 m² reclasificados</text>
-              </g>
-
-            </svg>
+            <div class="tl" role="img" aria-label="Timeline horizontal de seis grandes desarrollos urbanísticos españoles entre 1997 y 2027, mostrando duración real frente al plazo legal de la EAE">
+          <span class="tl__legal"><b>↑ 22-24 meses · plazo legal de la EAE</b></span>
+          <div class="tl__fila" style="--i:0;--a:0.0000;--b:0.9333;--m:0.5000"><span class="tl__cab"><span class="tl__nom">Madrid sureste · Berrocales, Valdecarros, Cerros, Ahijones</span></span> <span class="tl__dur">28 años · 100.000 viv</span> <span class="tl__barra"></span> <span class="tl__sello">STS 2012 · anulados</span></div>
+          <div class="tl__fila tl__fila--valida" style="--i:1;--a:0.0000;--b:0.8667;--m:0.8667"><span class="tl__cab"><span class="tl__nom">Madrid Nuevo Norte · Chamartín</span></span> <span class="tl__dur">26 años · 10.500 viv</span> <span class="tl__barra"></span> <span class="tl__sello">STSJ Madrid 14/2/2023 · validado</span></div>
+          <div class="tl__fila" style="--i:2;--a:0.5000;--b:0.9000;--m:0.9000"><span class="tl__cab"><span class="tl__nom">Torremolinos · PGOU 2020</span></span> <span class="tl__dur">12 años</span> <span class="tl__barra"></span> <span class="tl__sello">STS 17/1/2024 · anulado</span></div>
+          <div class="tl__fila" style="--i:3;--a:0.4333;--b:0.6000;--m:0.6000"><span class="tl__cab"><span class="tl__nom">Marbella · PGOU 2010</span> <span class="tl__dur">5 años · 16.500 viv ilegales</span></span> <span class="tl__barra"></span> <span class="tl__sello">STS 27-28/10/2015 · anulado</span></div>
+          <div class="tl__fila" style="--i:4;--a:0.4333;--b:0.7667;--m:0.7667"><span class="tl__cab"><span class="tl__nom">Chiclana de la Frontera · PGOU</span></span> <span class="tl__dur">10 años · 86.000 hab</span> <span class="tl__barra"></span> <span class="tl__sello">STS 15/5/2020 · confirma anulación</span></div>
+          <div class="tl__fila" style="--i:5;--a:0.7000;--b:0.9000;--m:0.9000"><span class="tl__cab"><span class="tl__nom">ZAL · puerto de Valencia</span> <span class="tl__dur">772.961 m² reclasificados</span></span> <span class="tl__barra"></span> <span class="tl__sello">STS 2024 · anulado</span></div>
+          <div class="tl__eje"><span style="--p:0.0000">1997</span> <span style="--p:0.1667">2002</span> <span style="--p:0.3333">2007</span> <span style="--p:0.5000">2012</span> <span style="--p:0.6667">2017</span> <span style="--p:0.8333">2022</span> <span style="--p:1.0000">2027</span></div>
+        </div>
           </div>
           <figcaption class="ev-timeline-fig__caption">fuente · sentencias del tribunal supremo y tribunales superiores de justicia citadas en el texto. los desarrollos del sureste de madrid (≈100.000 viv) y madrid nuevo norte arrancan a la vez que el pgou-97; la diferencia entre uno y otro es exactamente el tiempo extra que se llevó la judicialización masiva. todas las barras rojas: lo que tardó el procedimiento. la franja verde-pastel: lo que dice la ley.</figcaption>
         </figure>
@@ -187,17 +131,21 @@
     <!-- 03 · CASOS DETALLADOS -->
     <section id="casos" class="chapter chapter--red ev-section">
       <div class="container chapter__inner">
-        <span class="chapter__bignum" aria-hidden="true">03</span>
-        <p class="chapter__head"><span class="ch-num">03</span> los casos</p>
-        <h2 class="chapter__title">Lo mismo, una y otra vez.</h2>
-        <p class="chapter__lede">
+        <div class="chapter__cab entra">
+          <div class="chapter__rotulo">
+            <p class="chapter__head"><span class="ch-num">03</span> los casos</p>
+            <h2 class="chapter__title">Lo mismo, una y otra vez.</h2>
+            <p class="chapter__lede">
           Distintas ciudades, distintos años, mismo patrón: defecto formal en la EAE → Supremo declara nulidad radical → todo cae con el plan, incluso las viviendas ya entregadas o en construcción.
         </p>
+          </div>
+          <span class="chapter__escena" aria-hidden="true"></span>
+        </div>
 
         <div class="ev-casos">
 
-          <article class="ev-caso">
-            <p class="ev-caso__tag">// caso 01 · madrid sureste</p>
+          <article class="ev-caso entra">
+            <p class="ev-caso__tag">caso 01 · madrid sureste</p>
             <h3 class="ev-caso__titulo">Berrocales, Valdecarros, Los Cerros, Los Ahijones</h3>
             <p class="ev-caso__lede">100.000 viviendas previstas. 28 años desde que se iniciaron los planes. Las primeras escrituras se firman en 2025-2027.</p>
             <ul class="ev-caso__hechos">
@@ -209,8 +157,8 @@
             <p class="ev-caso__por-que">Por qué importa · Es el caso más voluminoso (~100.000 viviendas) y el que mejor ilustra la <em>nulidad en cascada</em>: un único defecto procedimental tira abajo desclasificación, EAE, plan parcial y proyecto de urbanización a la vez.</p>
           </article>
 
-          <article class="ev-caso">
-            <p class="ev-caso__tag">// caso 02 · marbella</p>
+          <article class="ev-caso entra">
+            <p class="ev-caso__tag">caso 02 · marbella</p>
             <h3 class="ev-caso__titulo">PGOU de Marbella 2010</h3>
             <p class="ev-caso__lede">Aprobado en 2010. Anulado por el Supremo en 2015. Y con él, la posibilidad de regularizar urbanísticamente 16.500 viviendas ya construidas.</p>
             <ul class="ev-caso__hechos">
@@ -222,8 +170,8 @@
             <p class="ev-caso__por-que">Por qué importa · El plan no falla por exceso, sino por <em>omisión</em> de un trámite. Y el efecto sobre las viviendas físicas (ya construidas y habitadas) es total.</p>
           </article>
 
-          <article class="ev-caso">
-            <p class="ev-caso__tag">// caso 03 · chiclana de la frontera</p>
+          <article class="ev-caso entra">
+            <p class="ev-caso__tag">caso 03 · chiclana de la frontera</p>
             <h3 class="ev-caso__titulo">PGOU de un municipio de 86.000 habitantes</h3>
             <p class="ev-caso__lede">PGOU completo anulado por la ausencia de EAE en fase preliminar. Andalucía respondió con un Decreto-ley de emergencia.</p>
             <ul class="ev-caso__hechos">
@@ -235,8 +183,8 @@
             <p class="ev-caso__por-que">Por qué importa · Demuestra que la doctrina de nulidad radical no afecta sólo a megaproyectos: un municipio entero queda sin plan vigente por un defecto procedimental.</p>
           </article>
 
-          <article class="ev-caso">
-            <p class="ev-caso__tag">// caso 04 · torremolinos</p>
+          <article class="ev-caso entra">
+            <p class="ev-caso__tag">caso 04 · torremolinos</p>
             <h3 class="ev-caso__titulo">PGOU 2020 · primer indicio de proporcionalidad</h3>
             <p class="ev-caso__lede">Doce años de tramitación. Anulado en 2024 por un addendum sin contenido firmado doce años después del informe ambiental original. Pero el Supremo abre, por primera vez, la puerta a la nulidad parcial.</p>
             <ul class="ev-caso__hechos">
@@ -248,8 +196,8 @@
             <p class="ev-caso__por-que">Por qué importa · Es la primera grieta en la doctrina de nulidad radical absoluta. Si se consolida, se podría salvar el resto del plan al detectar un defecto formal aislado.</p>
           </article>
 
-          <article class="ev-caso">
-            <p class="ev-caso__tag">// caso 05 · zal valencia</p>
+          <article class="ev-caso entra">
+            <p class="ev-caso__tag">caso 05 · zal valencia</p>
             <h3 class="ev-caso__titulo">Plan especial · puerto de Valencia</h3>
             <p class="ev-caso__lede">772.961 m² reclasificados de no urbanizable a urbano. Anulado en 2024 por usar la EAE simplificada en vez de la ordinaria. La elección de procedimiento, en sí misma, es ya defecto estructural.</p>
             <ul class="ev-caso__hechos">
@@ -260,8 +208,8 @@
             <p class="ev-caso__por-que">Por qué importa · Sentencia precedente: la elección errónea entre procedimiento ordinario y simplificado ya constituye, por sí sola, defecto sustancial. Eleva el listón para la administración a la hora de decidir el camino procedimental.</p>
           </article>
 
-          <article class="ev-caso">
-            <p class="ev-caso__tag">// caso 06 · madrid nuevo norte</p>
+          <article class="ev-caso entra">
+            <p class="ev-caso__tag">caso 06 · madrid nuevo norte</p>
             <h3 class="ev-caso__titulo">Chamartín · 26 años de tramitación</h3>
             <p class="ev-caso__lede">10.500 viviendas (2.100 protegidas), aprobado y validado judicialmente. Pero entre el primer convenio de 1997 y la primera sentencia firme pasaron 26 años. Pendiente de revisión por el Supremo a la fecha del informe.</p>
             <ul class="ev-caso__hechos">
@@ -281,29 +229,33 @@
     <!-- 04 · DOCTRINA DE NULIDAD RADICAL -->
     <section id="nulidad" class="chapter ev-section">
       <div class="container chapter__inner">
-        <span class="chapter__bignum" aria-hidden="true">04</span>
-        <p class="chapter__head"><span class="ch-num">04</span> el amplificador</p>
-        <h2 class="chapter__title">La doctrina de nulidad radical lo arrastra todo.</h2>
-        <p class="chapter__lede">
+        <div class="chapter__cab entra">
+          <div class="chapter__rotulo">
+            <p class="chapter__head"><span class="ch-num">04</span> el amplificador</p>
+            <h2 class="chapter__title">La doctrina de nulidad radical lo arrastra todo.</h2>
+            <p class="chapter__lede">
           El Tribunal Supremo lleva años aplicando la nulidad <em>ex tunc</em> ("desde el origen") a los planes con defectos en la EAE. Una vez declarada, se considera que el plan nunca existió.
         </p>
+          </div>
+          <span class="chapter__escena" aria-hidden="true"></span>
+        </div>
 
         <div class="chapter__body">
           <p>El efecto técnico, una vez una sentencia firme aplica nulidad radical:</p>
         </div>
 
-        <aside class="ev-quote">
+        <aside class="ev-quote entra">
           <p>"Cualquier defecto sustancial en la EAE — incluso la elección del procedimiento — desencadena nulidad absoluta con efecto retroactivo, arrastrando consigo planes, reparcelaciones y licencias."</p>
         </aside>
 
-        <div class="ev-tres ev-tres--two">
+        <div class="ev-tres ev-tres--two entra">
           <article class="ev-tres__card">
-            <p class="ev-tres__tag">// efecto inmediato</p>
+            <p class="ev-tres__tag">efecto inmediato</p>
             <p class="ev-tres__head">Cae el plan</p>
             <p class="ev-tres__body">El instrumento urbanístico anulado deja de existir. No hay periodo transitorio, ni conservación parcial, ni subsanación. La administración tiene que reiniciar el proceso.</p>
           </article>
           <article class="ev-tres__card">
-            <p class="ev-tres__tag">// efecto cascada</p>
+            <p class="ev-tres__tag">efecto cascada</p>
             <p class="ev-tres__head">Cae todo lo que dependía</p>
             <p class="ev-tres__body">Los planes parciales, las reparcelaciones y las licencias otorgadas al amparo del plan anulado quedan sin cobertura jurídica. En los casos extremos, las propias viviendas construidas pueden quedar fuera de ordenación.</p>
           </article>
@@ -320,12 +272,16 @@
     <!-- 05 · PARCHE AUTONÓMICO -->
     <section id="ccaa" class="chapter chapter--red ev-section">
       <div class="container chapter__inner">
-        <span class="chapter__bignum" aria-hidden="true">05</span>
-        <p class="chapter__head"><span class="ch-num">05</span> el parche</p>
-        <h2 class="chapter__title">Las CCAA legislan. El Supremo, no.</h2>
-        <p class="chapter__lede">
+        <div class="chapter__cab entra">
+          <div class="chapter__rotulo">
+            <p class="chapter__head"><span class="ch-num">05</span> el parche</p>
+            <h2 class="chapter__title">Las CCAA legislan. El Supremo, no.</h2>
+            <p class="chapter__lede">
           Cada autonomía con presión de demanda fuerte ha aprobado su propia reforma para acortar plazos. El Estado, no. La doctrina de nulidad radical sigue intacta.
         </p>
+          </div>
+          <span class="chapter__escena" aria-hidden="true"></span>
+        </div>
 
         <div class="chapter__body">
           <p>Resumen no exhaustivo de las normas autonómicas aprobadas entre 2020 y 2024 que tocan, total o parcialmente, los plazos del urbanismo y la integración con la EAE:</p>
@@ -333,27 +289,27 @@
 
         <ul class="ev-ccaa-list">
           <li>
-            <p class="ev-ccaa-list__head">// andalucía · LISTA</p>
+            <p class="ev-ccaa-list__head">andalucía · LISTA</p>
             <p class="ev-ccaa-list__body"><strong>Ley 7/2021</strong> y <strong>Decreto 550/2022</strong>. Cap de 3 años para aprobar el PGOM (sustituto del PGOU). Silencio administrativo negativo formalizado, pero con plazos legales más cortos.</p>
           </li>
           <li>
-            <p class="ev-ccaa-list__head">// madrid</p>
+            <p class="ev-ccaa-list__head">madrid</p>
             <p class="ev-ccaa-list__body"><strong>Ley 1/2020</strong> + reformas 2024. Tramitación simultánea del procedimiento sustantivo y el ambiental. Validez del plan ampliada a 5 años, con prórroga adicional de 30 meses si concurren circunstancias.</p>
           </li>
           <li>
-            <p class="ev-ccaa-list__head">// comunidad valenciana</p>
+            <p class="ev-ccaa-list__head">comunidad valenciana</p>
             <p class="ev-ccaa-list__body"><strong>TRLOTUP</strong>. Declaración ambiental y territorial estratégica integrada en un único acto.</p>
           </li>
           <li>
-            <p class="ev-ccaa-list__head">// baleares</p>
+            <p class="ev-ccaa-list__head">baleares</p>
             <p class="ev-ccaa-list__body"><strong>Ley 7/2024</strong>. Procedimientos de urgencia y reducción de plazos.</p>
           </li>
           <li>
-            <p class="ev-ccaa-list__head">// canarias</p>
+            <p class="ev-ccaa-list__head">canarias</p>
             <p class="ev-ccaa-list__body"><strong>Decreto-ley 1/2024</strong>. Procedimientos abreviados para responder a la presión turística-residencial.</p>
           </li>
           <li>
-            <p class="ev-ccaa-list__head">// cataluña</p>
+            <p class="ev-ccaa-list__head">cataluña</p>
             <p class="ev-ccaa-list__body"><strong>Decreto-ley 6/2024</strong>. Foco en la reconversión de vivienda secundaria; medidas más procedimentales que estructurales.</p>
           </li>
         </ul>
@@ -367,9 +323,13 @@
     <!-- 06 · REFORMA FRUSTRADA -->
     <section id="reforma" class="chapter ev-section">
       <div class="container chapter__inner">
-        <span class="chapter__bignum" aria-hidden="true">06</span>
-        <p class="chapter__head"><span class="ch-num">06</span> la reforma frustrada</p>
-        <h2 class="chapter__title">El Estado retira su propia ley.</h2>
+        <div class="chapter__cab entra">
+          <div class="chapter__rotulo">
+            <p class="chapter__head"><span class="ch-num">06</span> la reforma frustrada</p>
+            <h2 class="chapter__title">El Estado retira su propia ley.</h2>
+          </div>
+          <span class="chapter__escena" aria-hidden="true"></span>
+        </div>
 
         <div class="chapter__body">
           <p>En <strong>2024</strong> el Gobierno presentó un anteproyecto de reforma de la Ley de Suelo en el Congreso. El texto incluía algunas piezas de las que pedían los expertos: distinción entre defectos sustantivos y procedimentales, posibilidad de subsanación sin reiniciar el plan, caps de plazo más realistas para los informes sectoriales.</p>
@@ -396,7 +356,7 @@
     <!-- REFERENCIAS -->
     <section id="referencias" class="biblio">
       <div class="container container--wide biblio__inner">
-        <p class="biblio__head">// referencias</p>
+        <p class="biblio__head">referencias</p>
         <p class="biblio__intro">Esta página despliega el informe <em>Ley de Evaluación Ambiental y vivienda en España</em> publicado en researchforme.vercel.app el 9 de mayo de 2026, complementado con la investigación de base del libro <em>Tres millones de viviendas</em> (Galindo, Debate, 2025). Lista de fuentes primarias para trazar las afirmaciones, plazos y sentencias citadas.</p>
 
         <div class="biblio__group">
@@ -459,7 +419,7 @@
     <!-- LIBRO + CIERRE -->
     <section class="ev-cierre">
       <div class="container container--wide ev-cierre__inner">
-        <p class="ev-cierre__head">// el caso extremo</p>
+        <p class="ev-cierre__head">el caso extremo</p>
         <h2 class="ev-cierre__title">Las viviendas que no llegan.</h2>
         <p class="ev-cierre__body">Esto es uno de los siete amplificadores que hacen que España no construya. El libro <em>Tres millones de viviendas</em> los recorre todos: la fragmentación municipal, las restricciones de altura, el coste financiero, la productividad del sector, y por qué no salen los números.</p>
         <div class="ev-cierre__buttons">
@@ -474,7 +434,7 @@
   <footer class="footer">
     <div class="container container--wide footer__inner">
       <div class="footer__write">
-        <p class="footer__label">// el autor</p>
+        <p class="footer__label">el autor</p>
         <a class="footer__author" href="https://jorgegalindo.eu" rel="noopener">jorge galindo</a>
       </div>
       <ul class="footer__links">
@@ -489,16 +449,6 @@
     </div>
   </footer>
 
-  <script>
-    // Año del footer
-    document.querySelectorAll("[data-year]").forEach(el => el.textContent = new Date().getFullYear());
-    // Toggle nav cream sobre fondo claro al hacer scroll
-    const nav = document.querySelector("[data-nav]");
-    if (nav) {
-      const onScroll = () => nav.classList.toggle("is-cream", window.scrollY > 60);
-      window.addEventListener("scroll", onScroll, { passive: true });
-      onScroll();
-    }
-  </script>
+  <script type="module" src="../app.js?v=20261227a"></script>
 </body>
 </html>
